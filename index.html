@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>מעבר לאוצריא</title>
+<style>
+:root{--bg:#fbf6ee;--fg:#2b2118;--muted:#6b5d4d;--accent:#7a4a12;--card:#fff;--line:#e2d6c3}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:"Segoe UI",Arial,sans-serif;line-height:1.7}
+main{max-width:560px;margin:0 auto;padding:40px 20px}
+h1{font-size:1.5rem;margin:0 0 20px}
+.go{display:block;text-align:center;background:var(--accent);color:#fff;text-decoration:none;font-size:1.25rem;font-weight:600;padding:16px;border-radius:10px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin-top:24px}
+.box p{margin:0 0 10px}
+code{display:block;direction:ltr;text-align:left;font-size:.95rem;word-break:break-all;padding:10px;border:1px dashed var(--line);border-radius:6px;user-select:all}
+button{margin-top:10px;font:inherit;padding:8px 16px;border-radius:8px;border:1px solid var(--accent);background:transparent;color:var(--accent);cursor:pointer}
+#msg{color:var(--muted);margin-top:8px;min-height:1.5em}
+</style>
+</head>
+<body>
+<main>
+<h1>מעבר לאוצריא</h1>
+<a class="go" id="go" href="#">פתח באוצריא</a>
+<div class="box" id="box">
+<p>אם אוצריא לא נפתחה: העתק את השורה והדבק אותה ב"איתור" באוצריא.</p>
+<code id="link"></code>
+<button id="copy" type="button">העתק את הקישור</button>
+<div id="msg"></div>
+</div>
+</main>
+<script>
+(function(){
+  var go=document.getElementById('go'),code=document.getElementById('link'),msg=document.getElementById('msg');
+  // צורת הכתובת: #b382-i5387 (ספר ושורה), או #p123-i45 (קובץ סרוק ועמוד)
+  var m=/^#([bp])(\d+)-i(\d+)$/.exec(location.hash||'');
+  if(!m){
+    go.style.display='none';
+    code.textContent='';
+    msg.textContent='לא התקבל קישור תקין.';
+    return;
+  }
+  var url='otzaria://open/'+(m[1]==='b'?'book':'pdf')+'/'+m[2]+'?index='+m[3];
+  go.href=url;
+  code.textContent=url;
+  document.getElementById('copy').addEventListener('click',function(){
+    try{
+      navigator.clipboard.writeText(url).then(function(){msg.textContent='הקישור הועתק.';},function(){msg.textContent='ההעתקה נחסמה. סמן את השורה והעתק ידנית.';});
+    }catch(e){msg.textContent='ההעתקה נחסמה. סמן את השורה והעתק ידנית.';}
+  });
+  // ניסיון לפתוח מיד, בלי לחיצה
+  try{window.location.href=url;}catch(e){}
+})();
+</script>
+</body>
+</html>

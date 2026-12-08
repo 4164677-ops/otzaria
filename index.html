@@ -31,8 +31,9 @@ button{margin-top:10px;font:inherit;padding:8px 16px;border-radius:8px;border:1p
 <script>
 (function(){
   var go=document.getElementById('go'),code=document.getElementById('link'),msg=document.getElementById('msg');
-  // צורת הכתובת: #b382-i5387 (ספר ושורה), או #p123-i45 (קובץ סרוק ועמוד)
-  var m=/^#([bp])(\d+)-i(\d+)$/.exec(location.hash||'');
+  // צורת הכתובת: ?b382-i5387 או #b382-i5387 (ספר ושורה), וכן p במקום b (קובץ סרוק ועמוד)
+  var s=(location.search||'').replace(/^\?/,'')||(location.hash||'').replace(/^#/,'');
+  var m=/^([bp])(\d+)-i(\d+)$/.exec(s);
   if(!m){
     go.style.display='none';
     code.textContent='';
